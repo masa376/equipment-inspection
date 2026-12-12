@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Enums\Modality;
+
+class Equipment extends Model
+{
+    protected $fillable = [
+        'name',
+        'modality',
+        'location',
+        'manufacturer',
+        'model_number',
+        'is_active',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'modality'  => Modality::class,
+            'is_active' => 'boolean',
+        ];
+    }
+
+    public function checkItems(): HasMany
+    {
+        return $this->hasMany(CheckItem::class)->orderBy('sort_order');
+    }
+}
