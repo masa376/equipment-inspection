@@ -7,23 +7,20 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-gray-100 p-6">
-    <div class="flex items-center justify-between">
+
+    <x-app-layout title="ダッシュボード">
         <h1 class="text-xl font-bold">ダッシュボード</h1>
 
-        <form action="{{ route('logout') }}" method="POST">
-            @csrf
-            <button type="submit" class="text-sm text-gray-600 underline">ログアウト</button>
-        </form>
-    </div>
+        <p class="mt-4">ようこそ、{{ auth()->user()->name }} さん</p>
+        <p class="mt-2 text-sm text-gray-600">
+            権限：{{ auth()->user()->isAdmin() ? '管理者' : 'スタッフ' }}
+        </p>
 
-    <p class="mt-4">ようこそ、{{ auth()->user()->name }} さん</p>
-    <p class="mt-2 text-sm text-gray-600">
-        権限：{{ auth()->user()->isAdmin() ? '管理者' : 'スタッフ' }}
-    </p>
-    @can('admin')
-        <div class="mt-4 rounded bg-blue-50 p-4 text-blue-800">
-            管理者メニュー (装置の登録・点検項目の設定・ユーザー管理)
-        </div>
-    @endcan
+        @can('admin')
+            <div class="mt-4 rounded bg-blue-50 p-4 text-blue-800">
+                管理者メニュー (装置の登録・点検項目の設定・ユーザー管理)
+            </div>
+        @endcan
+    </x-app-layout>
 </body>
 </html>
