@@ -29,4 +29,15 @@ class Equipment extends Model
     {
         return $this->hasMany(CheckItem::class)->orderBy('sort_order');
     }
+
+
+    public function inspections(): HasMany
+    {
+        return $this->hasMany(Inspection::class);
+    }
+
+    public function maintenanceRecords(): HasMany
+    {
+        return $this->hasMany(MaintenanceRecord::class);
+    }
 }
