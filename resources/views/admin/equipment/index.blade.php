@@ -41,7 +41,8 @@
                                 <span class="rounded bg-gray-200 px-2 py-1 text-xs text-gray-600">使用停止</span>
                             @endif
                         </td>
-                        <td class="px-4 py-2 text-right">
+                        <td class="px-4 py-2 text-right space-x-3">
+                            <a href="{{ route('admin.equipment.check-items.index', $equipment) }}" class="text-blue-600 hover:underline">点検項目</a>
                             <a href="{{ route('admin.equipment.edit', $equipment) }}" class="text-blue-600 hover:underline">編集</a>
                         </td>
                     </tr>
