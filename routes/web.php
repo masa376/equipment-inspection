@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\Admin\EquipmentController;
 use App\Http\Controllers\Admin\CheckItemController;
+use App\Http\Controllers\InspectionController;
 
 Route::get('/', function () {
     return redirect()->route('dashboard');
@@ -24,3 +25,16 @@ Route::middleware(['auth', 'can:admin'])
             ->shallow()
             ->only(['index', 'store', 'edit', 'update']);
     });
+
+
+Route::middleware('auth')->group(function () {
+    Route::get('/inspections/today', [InspectionController::class, 'today'])
+        ->name('inspections.today');
+    Route::get('/equipment/{equipment}/inspections/create', [InspectionController::class, 'create'])
+        ->name('inspections.create');
+    Route::post('/equipment/{equipment}/inspections', [InspectionController::class, 'store'])
+        ->name('inspections.store');
+});
+
+
+
