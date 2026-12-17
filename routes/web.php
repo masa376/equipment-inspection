@@ -29,8 +29,16 @@ Route::middleware(['auth', 'can:admin'])
 
 
 Route::middleware('auth')->group(function () {
+    Route::get('/inspections', [InspectionController::class, 'index'])
+        ->name('inspections.index');
+
     Route::get('/inspections/today', [InspectionController::class, 'today'])
         ->name('inspections.today');
+
+    Route::get('/inspections/{inspection}', [InspectionController::class, 'show'])
+        ->whereNumber('inspection')
+        ->name('inspections.show');
+
     Route::get('/equipment/{equipment}/inspections/create', [InspectionController::class, 'create'])
         ->name('inspections.create');
     Route::post('/equipment/{equipment}/inspections', [InspectionController::class, 'store'])

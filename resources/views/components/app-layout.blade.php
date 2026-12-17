@@ -15,6 +15,7 @@
             <nav class="flex items-center gap-4 text-sm">
                 <a href="{{ route('dashboard') }}" class="font-bold">点検・保守記録</a>
                 <a href="{{ route('inspections.today') }}" class="text-gray-600 hover:text-gray-900">今日の点検</a>
+                <a href="{{ route('inspections.index') }}" class="text-gray-600 hover:text-gray-900">点検履歴</a>
                 @can('admin')
                     <a href="{{ route('admin.equipment.index') }}" class="text-gray-600 hover:text-gray-900">装置管理</a>
                 @endcan

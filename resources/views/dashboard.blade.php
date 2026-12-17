@@ -61,7 +61,10 @@
                 <div class="rounded border-l-4 border-red-500 bg-white p-4 shadow" style="border-radius: 0;">
                     <div class="flex flex-wrap items-baseline justify-between gap-2">
                         <p class="font-bold">{{ $equipment->name }}</p>
-                        <p class="text-sm text-gray-500">担当：{{ $inspection->user->name }}</p>
+                        <p class="text-sm text-gray-500">
+                            担当：{{ $inspection->user->name }}
+                            <a href="{{ route('inspections.show', $inspection) }}" class="ml-2 text-blue-600 hover:underline">詳細</a>
+                        </p>
                     </div>
 
                     <ul class="mt-2 list-inside list-disc text-sm text-red-700">

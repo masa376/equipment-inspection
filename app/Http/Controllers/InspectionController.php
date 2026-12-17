@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Equipment;
+use App\Models\Inspection;
 use Illuminate\Http\Request;
 use App\Http\Requests\InspectionRequest;
 use App\Models\CheckItem;
@@ -11,6 +12,32 @@ use Illuminate\Support\Facades\DB;
 
 class InspectionController extends Controller
 {
+    public function index(Request $request)
+    {
+        $filters = $request->validate([
+            'from' => ['nullable', 'date'],
+            'to' => ['nullable', 'date', 'after_or_equal:from'],
+            'equipment_id' => ['nullable', 'integer', 'exists:equipment,id'],
+            'result' => ['nullable', 'in:ok,ng'],
+        ]);
+
+        $inspections = Inspection::query()
+            ->with(['equipment', 'user'])
+            ->when($filters['from'] ?? null, fn ($q, $from) => $q->whereDate('inspected_on', '>=', $from))
+            ->when($filters['to'] ?? null, fn ($q, $to) => $q->whereDate('inspected_on', '<=', $to))
+            ->when($filters['equipment_id'] ?? null, fn ($q, $id) => $q->where('equipment_id', $id))
+            ->when($filters['result'] ?? null, fn ($q, $result) => $q->where('is_ok', $result === 'ok'))
+            ->orderByDesc('inspected_on')
+            ->orderBy('equipment_id')
+            ->paginate(20)
+            ->withQueryString();
+
+        return view('inspections.index', [
+            'inspections' => $inspections,
+            'equipmentOptions' => Equipment::orderBy('modality')->orderBy('name')->get(),
+        ]);
+    }
+
     public function today()
     {
         $equipmentList = Equipment::active()
@@ -20,6 +47,13 @@ class InspectionController extends Controller
             ->get();
 
         return view('inspections.today', ['equipmentList' => $equipmentList]);
+    }
+
+    public function show(Inspection $inspection)
+    {
+        $inspection->load(['equipment', 'user', 'results.checkItem']);
+
+        return view('inspections.show', ['inspection' => $inspection]);
     }
 
 
