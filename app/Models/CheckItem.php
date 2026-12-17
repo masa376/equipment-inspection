@@ -33,4 +33,14 @@ class CheckItem extends Model
     {
         return $this->belongsTo(Equipment::class);
     }
+
+    public function isOk(string|int|float|null $value): bool
+    {
+        return match ($this->input_type) {
+            InputType::Check => (string) $value === '1',
+            InputType::Number => $value !== null
+                && (float) $value >= $this->min_value
+                && (float) $value <= $this->max_value
+        };
+    }
 }

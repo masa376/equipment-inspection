@@ -54,6 +54,9 @@
                 <p class="text-xs text-gray-500">NGがあった場合、その内容を記述</p>
                 <textarea name="note" id="note" rows="3"
                     class="mt-2 w-full rounded border border-gray-300 px-3 py-2">{{ old('note') }}</textarea>
+                @error('note')
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
             </div>
 
             <button type="submit" class="w-full rounded bg-blue-600 py-3 font-medium text-white hover:bg-blue-700">
