@@ -13,8 +13,8 @@ class InspectionController extends Controller
 {
     public function today()
     {
-        $equipmentList = Equipment::where('is_active', true)
-            ->with(['inspections' => fn ($query) => $query->whereDate('inspected_on', today())])
+        $equipmentList = Equipment::active()
+            ->withTodayInspection()
             ->orderBy('modality')
             ->orderBy('name')
             ->get();
