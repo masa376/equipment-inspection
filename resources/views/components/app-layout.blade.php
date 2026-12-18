@@ -19,6 +19,7 @@
                 <a href="{{ route('maintenance-records.index') }}" class="text-gray-600 hover:text-gray-900">保守記録</a>
                 @can('admin')
                     <a href="{{ route('admin.equipment.index') }}" class="text-gray-600 hover:text-gray-900">装置管理</a>
+                    <a href="{{ route('admin.users.index') }}" class="text-gray-600 hover:text-gray-900">ユーザー管理</a>
                 @endcan
             </nav>
             <div class="flex items-center gap-3 text-sm">

@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\EquipmentController;
 use App\Http\Controllers\Admin\CheckItemController;
 use App\Http\Controllers\InspectionController;
@@ -26,6 +27,9 @@ Route::middleware(['auth', 'can:admin'])
         Route::resource('equipment.check-items', CheckItemController::class)
             ->shallow()
             ->only(['index', 'store', 'edit', 'update']);
+
+        Route::resource('users', UserController::class)
+            ->except(['show', 'destroy']);
     });
 
 
