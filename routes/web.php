@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\EquipmentController;
 use App\Http\Controllers\Admin\CheckItemController;
 use App\Http\Controllers\InspectionController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\MaintenanceRecordController;
 
 Route::get('/', function () {
     return redirect()->route('dashboard');
@@ -43,6 +44,10 @@ Route::middleware('auth')->group(function () {
         ->name('inspections.create');
     Route::post('/equipment/{equipment}/inspections', [InspectionController::class, 'store'])
         ->name('inspections.store');
+
+
+    Route::resource('maintenance-records', MaintenanceRecordController::class)
+        ->only(['index', 'create', 'store', 'edit', 'update']);
 });
 
 

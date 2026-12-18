@@ -20,7 +20,7 @@ class MaintenanceRecord extends Model
     protected function casts(): array
     {
         return [
-            'preformed_on' => 'date',
+            'performed_on' => 'date',
             'kind' => MaintenanceKind::class,
         ];
     }

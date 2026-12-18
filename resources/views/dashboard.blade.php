@@ -65,6 +65,8 @@
                             担当：{{ $inspection->user->name }}
                             <a href="{{ route('inspections.show', $inspection) }}" class="ml-2 text-blue-600 hover:underline">詳細</a>
                         </p>
+                        <a href="{{ route('maintenance-records.create', ['equipment_id' => $equipment->id, 'kind' => 'failure']) }}"
+                            class="ml-2 text-blue-600 hover:underline">故障内容を記録</a>
                     </div>
 
                     <ul class="mt-2 list-inside list-disc text-sm text-red-700">

@@ -46,6 +46,6 @@ class User extends Authenticatable
 
     public function maintenanceRecords(): HasMany
     {
-        return $this->hasMany(MaintenanceRecords::class);
+        return $this->hasMany(MaintenanceRecord::class);
     }
 }
