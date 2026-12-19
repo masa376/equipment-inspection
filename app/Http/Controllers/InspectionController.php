@@ -6,13 +6,14 @@ use App\Models\Equipment;
 use App\Models\Inspection;
 use Illuminate\Http\Request;
 use App\Http\Requests\InspectionRequest;
+use App\Http\Requests\InspectionSearchRequest;
 use App\Models\CheckItem;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 
 class InspectionController extends Controller
 {
-    public function index(Request $request)
+    public function index(InspectionSearchRequest $request)
     {
         $filters = $request->validate([
             'from' => ['nullable', 'date'],
@@ -23,10 +24,7 @@ class InspectionController extends Controller
 
         $inspections = Inspection::query()
             ->with(['equipment', 'user'])
-            ->when($filters['from'] ?? null, fn ($q, $from) => $q->whereDate('inspected_on', '>=', $from))
-            ->when($filters['to'] ?? null, fn ($q, $to) => $q->whereDate('inspected_on', '<=', $to))
-            ->when($filters['equipment_id'] ?? null, fn ($q, $id) => $q->where('equipment_id', $id))
-            ->when($filters['result'] ?? null, fn ($q, $result) => $q->where('is_ok', $result === 'ok'))
+            ->filter($request->validated())
             ->orderByDesc('inspected_on')
             ->orderBy('equipment_id')
             ->paginate(20)
@@ -112,5 +110,44 @@ class InspectionController extends Controller
         return redirect()
             ->route('inspections.today')
             ->with('status', "{$equipment->name}の点検結果を保存しました");
+    }
+
+
+    public function export(InspectionSearchRequest $request)
+    {
+        $query = Inspection::query()
+            ->with(['equipment', 'user', 'results.checkItem'])
+            ->filter($request->validated())
+            ->orderByDesc('inspected_on')
+            ->orderBy('equipment_id');
+
+        $fileName = 'inspections_' . now()->format('Ymd_His') . '.csv';
+
+        return response()->streamDownload(function () use ($query) {
+            $handle = fopen('php://output', 'w');
+
+            // Excelで文字化け防止（BOM）
+            fwrite($handle, "\xEF\xBB\xBF");
+
+            // 見出し行
+            fputcsv($handle, ['点検日', '装置', 'モダリティ', '担当者', '結果', 'NG項目', '備考'], escape: '');
+
+            // 200件ずつ取り出して書き出す
+            $query->chunk(200, function ($inspections) use ($handle) {
+                foreach ($inspections as $inspection) {
+                    fputcsv($handle, [
+                        $inspection->inspected_on->format('Y-m-d'),
+                        $inspection->equipment->name,
+                        $inspection->equipment->modality->label(),
+                        $inspection->user->name,
+                        $inspection->is_ok ? '異常なし' : '異常あり',
+                        $inspection->results->where('is_ok', false)->map(fn ($r) => $r->checkItem->label)->implode('、'),
+                        $inspection->note,
+                    ], escape: '');
+                }
+            });
+
+            fclose($handle);
+        }, $fileName, ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
 }

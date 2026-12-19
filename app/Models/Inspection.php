@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Builder;
 
 class Inspection extends Model
 {
@@ -37,5 +38,15 @@ class Inspection extends Model
     public function results(): HasMany
     {
         return $this->hasMany(InspectionResult::class);
+    }
+
+
+    public function scopeFilter(Builder $query, array $filters): void
+    {
+        $query
+            ->when($filters['from'] ?? null, fn ($q, $from) => $q->whereDate('inspected_on', '>=', $from))
+            ->when($filters['to'] ?? null, fn ($q, $to) => $q->whereDate('inspected_on', '<=', $to))
+            ->when($filters['equipment_id'] ?? null, fn ($q, $id) => $q->where('equipment_id', $id))
+            ->when($filters['result'] ?? null, fn ($q, $result) => $q->where('is_ok', $result === 'ok'));
     }
 }

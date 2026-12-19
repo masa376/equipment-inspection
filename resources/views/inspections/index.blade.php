@@ -41,7 +41,13 @@
         </div>
     </form>
 
-    <p class="mb-2 text-sm text-gray-600">{{ $inspections->total() }}件</p>
+    <div class="mb-2 flex items-center justify-between">
+        <p class="text-sm text-gray-600">{{ $inspections->total() }}件</p>
+        <a href="{{ route('inspections.export', request()->query()) }}"
+            class="rounded border border-gray-300 bg-white px-3 py-2 text-sm hover:bg-gray-50">
+            CSVダウンロード
+        </a>
+    </div>
 
     <div class="overflow-x-auto rounded bg-white shadow">
         <table class="w-full text-sm">

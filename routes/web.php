@@ -37,6 +37,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/inspections', [InspectionController::class, 'index'])
         ->name('inspections.index');
 
+    Route::get('/inspections/export', [InspectionController::class, 'export'])
+        ->name('inspections.export');
+
     Route::get('/inspections/today', [InspectionController::class, 'today'])
         ->name('inspections.today');
 
