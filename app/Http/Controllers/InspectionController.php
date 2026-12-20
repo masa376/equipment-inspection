@@ -10,6 +10,8 @@ use App\Http\Requests\InspectionSearchRequest;
 use App\Models\CheckItem;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\CarbonImmutable;
 
 class InspectionController extends Controller
 {
@@ -149,5 +151,41 @@ class InspectionController extends Controller
 
             fclose($handle);
         }, $fileName, ['Content-Type' => 'text/csv; charset=UTF-8']);
+    }
+
+
+    public function monthlyPdf(Request $request)
+    {
+        $validated = $request->validate([
+            'equipment_id' => ['required', 'Integer', 'exists:equipment,id'],
+            'month' => ['required', 'date_format:Y-m'],
+        ]);
+
+        $equipment = Equipment::findOrFail($validated['equipment_id']);
+        $start = CarbonImmutable::parse($validated['month'] . '-01');
+        $end = $start->endOfMonth();
+
+        // その月の点検を「日にち => 点検」の形で取り出す
+        $inspections = $equipment->inspections()
+            ->with(['user', 'results'])
+            ->whereBetween('inspected_on', [$start->toDateString(), $end->toDateString()])
+            ->get()
+            ->keyBy(fn ($inspection) => $inspection->inspected_on->day);
+
+        // 使用中の項目 + 今は使用停止でも、その月に記録がある項目
+        $usedItemIds = $inspections->flatMap->results->pluck('check_item_id')->unique();
+
+        $checkItems = $equipment->checkItems()
+            ->where(fn ($q) => $q->where('is_active', true)->orWhereIn('id', $usedItemIds))
+            ->get();
+
+        $pdf = Pdf::loadView('pdf.monthly-inspection', [
+            'equipment' => $equipment,
+            'start' => $start,
+            'checkItems' => $checkItems,
+            'inspections' => $inspections,
+        ])->setPaper('a4', 'portrait');
+
+        return $pdf->stream("inspection_{$equipment->id}_{$validated['month']}.pdf");
     }
 }

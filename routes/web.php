@@ -47,6 +47,9 @@ Route::middleware('auth')->group(function () {
         ->whereNumber('inspection')
         ->name('inspections.show');
 
+    Route::get('/inspections/monthly_pdf', [InspectionController::class, 'monthlyPdf'])
+        ->name('inspections.monthly-pdf');
+
     Route::get('/equipment/{equipment}/inspections/create', [InspectionController::class, 'create'])
         ->name('inspections.create');
     Route::post('/equipment/{equipment}/inspections', [InspectionController::class, 'store'])

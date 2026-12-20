@@ -41,6 +41,25 @@
         </div>
     </form>
 
+    <form action="{{ route('inspections.monthly-pdf') }}" method="GET" target="_blank"
+        class="mb-4 flex flex-wrap items-end gap-2 rounded bg-white p-4 shadow">
+        <div>
+            <label for="pdf_equipment_id" class="block text-sm text-gray-600">月の点検表 (PDF)</label>
+            <select name="equipment_id" id="pdf_equipment_id" required
+                class="mt-1 rounded border border-gray-300 px-2 py-2 text-sm">
+                <option value="">装置の選択</option>
+                @foreach ($equipmentOptions as $equipment)
+                    <option value="{{ $equipment->id }}">{{ $equipment->name }}</option>
+                @endforeach
+            </select>
+        </div>
+        <div>
+            <input type="month" name="month" value="{{ now()->format('Y-m') }}" required
+                class="rounded border border-gray-300 px-2 py-2 text-sm">
+        </div>
+        <button type="submit" class="rounded border border-gray-300 bg-white px-4 py-2 text-sm hover:bg-gray-50">PDFを出力</button>
+    </form>
+
     <div class="mb-2 flex items-center justify-between">
         <p class="text-sm text-gray-600">{{ $inspections->total() }}件</p>
         <a href="{{ route('inspections.export', request()->query()) }}"
