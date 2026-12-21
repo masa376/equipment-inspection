@@ -16,11 +16,24 @@ class MaintenanceRecordRequest extends FormRequest
         return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
+    public function attributes(): array
+    {
+        return [
+            'equipment_id' => '装置',
+            'performed_on' => '実施日',
+            'kind' => '種類',
+            'vendor' => '業者名',
+            'description' => '内容',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'performed_on.before_or_equal' => '実施日には、今日以前の日付を指定してください',
+        ];
+    }
+
     public function rules(): array
     {
         return [

@@ -17,6 +17,17 @@ class EquipmentRequest extends FormRequest
         return true;
     }
 
+    public function attributes(): array
+    {
+        return [
+            'name' => '装置名',
+            'modality' => 'モダリティ',
+            'location' => '設置場所',
+            'manufacturer' => 'メーカー',
+            'model_number' => '型番',
+        ];
+    }
+
     protected function prepareForValidation(): void
     {
         $this->merge([

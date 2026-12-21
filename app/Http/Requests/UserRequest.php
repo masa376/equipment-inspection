@@ -14,6 +14,16 @@ class UserRequest extends FormRequest
         return true;
     }
 
+    public function attributes(): array
+    {
+        return [
+            'name' => '名前',
+            'email' => 'メールアドレス',
+            'role' => '権限',
+            'password' => 'パスワード',
+        ];
+    }
+
     protected function prepareForValidation(): void
     {
         $this->merge([

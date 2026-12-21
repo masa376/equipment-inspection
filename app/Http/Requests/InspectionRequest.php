@@ -41,6 +41,13 @@ class InspectionRequest extends FormRequest
         return $rules;
     }
 
+    public function attributes(): array
+    {
+        return [
+            'note' => '備考',
+        ];
+    }
+
     public function messages(): array
     {
         return [

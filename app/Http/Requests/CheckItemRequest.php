@@ -17,6 +17,26 @@ class CheckItemRequest extends FormRequest
         return true;
     }
 
+    public function attributes(): array
+    {
+        return [
+            'label' => '項目名',
+            'input_type' => '種類',
+            'min_value' => '下限',
+            'max_value' => '上限',
+            'unit' => '単位',
+            'sort_order' => '順番',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'min_value.required_if' => '種類が数値のときは、下限を入力してください',
+            'max_value.required_if' => '種類が数値のときは、上限を入力してください',
+        ];
+    }
+
     public function prepareForValidation(): void
     {
         $this->merge([
