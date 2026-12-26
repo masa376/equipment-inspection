@@ -2,18 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Equipment;
-use App\Models\Inspection;
-use Illuminate\Http\Request;
 use App\Http\Requests\InspectionRequest;
 use App\Http\Requests\InspectionSearchRequest;
 use App\Models\CheckItem;
-use Illuminate\Database\UniqueConstraintViolationException;
-use Illuminate\Support\Facades\DB;
+use App\Models\Equipment;
+use App\Models\Inspection;
+use App\Services\GeminiService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\CarbonImmutable;
-use App\Services\GeminiService;
+use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 class InspectionController extends Controller
 {
@@ -61,7 +61,6 @@ class InspectionController extends Controller
 
         return view('inspections.show', ['inspection' => $inspection]);
     }
-
 
     public function create(Equipment $equipment)
     {
@@ -144,13 +143,12 @@ class InspectionController extends Controller
             $result['is_ok'] ? 'OK' : 'NG'
         ))->implode("\n");
 
-        $text = "【点検項目】\n{$lines}\n\n【備考】\n" . ($inspection->note ?: 'なし');
+        $text = "【点検項目】\n{$lines}\n\n【備考】\n".($inspection->note ?: 'なし');
 
         $ai = $gemini->analyzeInspection($text);
 
         return ['ai_severity' => $ai['severity'], 'ai_summary' => $ai['summary']];
     }
-
 
     public function export(InspectionSearchRequest $request)
     {
@@ -160,7 +158,7 @@ class InspectionController extends Controller
             ->orderByDesc('inspected_on')
             ->orderBy('equipment_id');
 
-        $fileName = 'inspections_' . now()->format('Ymd_His') . '.csv';
+        $fileName = 'inspections_'.now()->format('Ymd_His').'.csv';
 
         return response()->streamDownload(function () use ($query) {
             $handle = fopen('php://output', 'w');
@@ -190,7 +188,6 @@ class InspectionController extends Controller
         }, $fileName, ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
 
-
     public function monthlyPdf(Request $request)
     {
         $validated = $request->validate([
@@ -199,7 +196,7 @@ class InspectionController extends Controller
         ]);
 
         $equipment = Equipment::findOrFail($validated['equipment_id']);
-        $start = CarbonImmutable::parse($validated['month'] . '-01');
+        $start = CarbonImmutable::parse($validated['month'].'-01');
         $end = $start->endOfMonth();
 
         // その月の点検を「日にち => 点検」の形で取り出す

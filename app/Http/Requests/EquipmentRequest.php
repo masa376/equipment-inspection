@@ -6,7 +6,6 @@ use App\Enums\Modality;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-
 class EquipmentRequest extends FormRequest
 {
     /**

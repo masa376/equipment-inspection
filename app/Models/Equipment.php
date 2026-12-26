@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
+use App\Enums\Modality;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Builder;
-use App\Enums\Modality;
 
 class Equipment extends Model
 {
@@ -21,7 +21,7 @@ class Equipment extends Model
     protected function casts(): array
     {
         return [
-            'modality'  => Modality::class,
+            'modality' => Modality::class,
             'is_active' => 'boolean',
         ];
     }
@@ -30,7 +30,6 @@ class Equipment extends Model
     {
         return $this->hasMany(CheckItem::class)->orderBy('sort_order');
     }
-
 
     public function inspections(): HasMany
     {
@@ -41,7 +40,6 @@ class Equipment extends Model
     {
         return $this->hasMany(MaintenanceRecord::class);
     }
-
 
     public function scopeActive(Builder $query): void
     {

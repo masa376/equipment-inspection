@@ -2,17 +2,16 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class Inspection extends Model
 {
-        // 判定の選択肢（アプリ全体でここを基準）
+    // 判定の選択肢（アプリ全体でここを基準）
     public const SEVERITIES = ['正常', '要観察', '要対応'];
-
 
     protected $fillable = [
         'equipment_id',
@@ -51,7 +50,6 @@ class Inspection extends Model
         return $this->hasMany(InspectionResult::class);
     }
 
-
     public function scopeFilter(Builder $query, array $filters): void
     {
         $query
@@ -65,8 +63,6 @@ class Inspection extends Model
     {
         return $this->hasMany(InspectionFollowUp::class);
     }
-
-
 
     // 画面に表示する判定：担当者の判定がなければAI判定
     protected function severity(): Attribute

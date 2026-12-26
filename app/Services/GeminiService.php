@@ -2,9 +2,9 @@
 
 namespace App\Services;
 
+use App\Models\Inspection;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
-use App\Models\Inspection;
 
 class GeminiService
 {
@@ -41,12 +41,13 @@ PROMPT;
                 ->withHeaders(['x-goog-api-key' => config('services.gemini.key')])
                 ->post("https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent", [
                     'contents' => [['parts' => [['text' => $prompt]]]],
-                    'generationConfig' => ['responseMimeType' => 'application/json','thinkingConfig' => ['thinkingLevel' => 'low']
+                    'generationConfig' => ['responseMimeType' => 'application/json', 'thinkingConfig' => ['thinkingLevel' => 'low'],
                     ],
                 ]);
 
             if ($response->failed()) {
                 Log::error('Gemini API error', ['body' => $response->body()]);
+
                 return $fallback;
             }
 
@@ -63,6 +64,7 @@ PROMPT;
             return $result;
         } catch (\Throwable $e) {
             Log::error('Gemini API exception', ['message' => $e->getMessage()]);
+
             return $fallback;
         }
     }

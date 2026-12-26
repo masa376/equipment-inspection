@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
+use App\Enums\MaintenanceKind;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Enums\MaintenanceKind;
 
 class MaintenanceRecord extends Model
 {
@@ -14,7 +14,7 @@ class MaintenanceRecord extends Model
         'performed_on',
         'kind',
         'vendor',
-        'description'
+        'description',
     ];
 
     protected function casts(): array

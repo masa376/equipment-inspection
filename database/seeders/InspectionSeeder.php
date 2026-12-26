@@ -35,7 +35,7 @@ class InspectionSeeder extends Seeder
                     return [
                         'check_item_id' => $item->id,
                         'value' => $value,
-                        'is_ok' => $item->isOK($value)
+                        'is_ok' => $item->isOK($value),
                     ];
                 });
 

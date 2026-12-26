@@ -14,7 +14,6 @@ class InspectionResult extends Model
         'is_ok',
     ];
 
-
     protected function casts(): array
     {
         return ['is_ok' => 'boolean'];

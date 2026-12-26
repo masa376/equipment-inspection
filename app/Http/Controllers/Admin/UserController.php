@@ -32,7 +32,6 @@ class UserController extends Controller
         return redirect()->route('admin.users.index')->with('status', 'ユーザーを登録しました');
     }
 
-
     public function edit(User $user)
     {
         return view('admin.users.edit', ['user' => $user]);

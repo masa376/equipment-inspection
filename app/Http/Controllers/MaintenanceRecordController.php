@@ -35,7 +35,6 @@ class MaintenanceRecordController extends Controller
         ]);
     }
 
-
     public function create(Request $request)
     {
         $record = new MaintenanceRecord([
@@ -57,7 +56,6 @@ class MaintenanceRecordController extends Controller
 
         return redirect()->route('maintenance-records.index')->with('status', '保守記録を登録しました');
     }
-
 
     public function edit(MaintenanceRecord $maintenanceRecord)
     {

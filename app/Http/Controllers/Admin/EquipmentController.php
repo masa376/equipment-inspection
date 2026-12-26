@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\Modality;
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\Http\Requests\EquipmentRequest;
 use App\Models\Equipment;
+use Illuminate\Http\Request;
 
 class EquipmentController extends Controller
 {

@@ -1,15 +1,14 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-
-use App\Http\Controllers\Admin\UserController;
-use App\Http\Controllers\Admin\EquipmentController;
 use App\Http\Controllers\Admin\CheckItemController;
-use App\Http\Controllers\InspectionController;
+use App\Http\Controllers\Admin\EquipmentController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\MaintenanceRecordController;
+use App\Http\Controllers\InspectionController;
 use App\Http\Controllers\InspectionFollowUpController;
 use App\Http\Controllers\InspectionSeverityController;
+use App\Http\Controllers\MaintenanceRecordController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return redirect()->route('dashboard');
@@ -34,7 +33,6 @@ Route::middleware(['auth', 'can:admin'])
             ->except(['show', 'destroy']);
     });
 
-
 Route::middleware('auth')->group(function () {
     Route::get('/inspections', [InspectionController::class, 'index'])
         ->name('inspections.index');
@@ -48,7 +46,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/inspections/{inspection}', [InspectionController::class, 'show'])
         ->whereNumber('inspection')
         ->name('inspections.show');
-
 
     Route::post('/inspections/{inspection}/follow-ups', [InspectionFollowUpController::class, 'store'])
         ->name('inspections.follow-ups.store');
@@ -64,10 +61,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/equipment/{equipment}/inspections', [InspectionController::class, 'store'])
         ->name('inspections.store');
 
-
     Route::resource('maintenance-records', MaintenanceRecordController::class)
         ->only(['index', 'create', 'store', 'edit', 'update']);
 });
-
-
-

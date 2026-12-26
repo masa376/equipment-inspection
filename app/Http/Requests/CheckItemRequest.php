@@ -6,7 +6,6 @@ use App\Enums\InputType;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-
 class CheckItemRequest extends FormRequest
 {
     /**
