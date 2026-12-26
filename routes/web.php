@@ -8,6 +8,8 @@ use App\Http\Controllers\Admin\CheckItemController;
 use App\Http\Controllers\InspectionController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MaintenanceRecordController;
+use App\Http\Controllers\InspectionFollowUpController;
+use App\Http\Controllers\InspectionSeverityController;
 
 Route::get('/', function () {
     return redirect()->route('dashboard');
@@ -46,6 +48,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/inspections/{inspection}', [InspectionController::class, 'show'])
         ->whereNumber('inspection')
         ->name('inspections.show');
+
+
+    Route::post('/inspections/{inspection}/follow-ups', [InspectionFollowUpController::class, 'store'])
+        ->name('inspections.follow-ups.store');
+
+    Route::patch('/inspections/{inspection}/severity', [InspectionSeverityController::class, 'update'])
+        ->name('inspections.severity.update');
 
     Route::get('/inspections/monthly_pdf', [InspectionController::class, 'monthlyPdf'])
         ->name('inspections.monthly-pdf');

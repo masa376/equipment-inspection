@@ -76,6 +76,7 @@
                     <th class="px-4 py-2">装置</th>
                     <th class="px-4 py-2">担当</th>
                     <th class="px-4 py-2">結果</th>
+                    <th class="px-4 py-2">AI判定</th>
                     <th class="px-4 py-2">備考</th>
                     <th class="px-4 py-2"></th>
                 </tr>
@@ -93,6 +94,9 @@
                                 <span class="rounded bg-red-100 px-2 py-1 text-xs text-red-800">異常あり</span>
                             @endif
                         </td>
+                        <td class="px-4 py-2">
+                            <x-ai-severity-badge :inspection="$inspection" :with-summary="false" />
+                        </td>
                         <td class="px-4 py-2 text-gray-600">{{ Str::limit($inspection->note, 20) }}</td>
                         <td class="px-4 py-2 text-right">
                             <a href="{{ route('inspections.show', $inspection) }}" class="text-blue-600 hover:underline">詳細</a>
@@ -100,7 +104,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="px-4 py-6 text-center text-gray-500">該当する点検はありません</td>
+                        <td colspan="7" class="px-4 py-6 text-center text-gray-500">該当する点検はありません</td>
                     </tr>
                 @endforelse
             </tbody>

@@ -12,6 +12,8 @@ use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\CarbonImmutable;
+use App\Services\GeminiService;
+use Illuminate\Support\Collection;
 
 class InspectionController extends Controller
 {
@@ -51,7 +53,11 @@ class InspectionController extends Controller
 
     public function show(Inspection $inspection)
     {
-        $inspection->load(['equipment', 'user', 'results.checkItem']);
+        $inspection->load([
+            'equipment', 'user', 'results.checkItem', 'followUps' => fn ($query) => $query->latest()->with('user'),
+            'severityChanger',
+            'followUps' => fn ($query) => $query->latest()->with('user'),
+        ]);
 
         return view('inspections.show', ['inspection' => $inspection]);
     }
@@ -77,12 +83,14 @@ class InspectionController extends Controller
         ]);
     }
 
-    public function store(InspectionRequest $request, Equipment $equipment)
+    public function store(InspectionRequest $request, Equipment $equipment, GeminiService $gemini)
     {
         abort_unless($equipment->is_active, 404);
 
+        $checkItems = $request->checkItems();
+
         // 項目ごとの結果を組み立てる
-        $results = $request->checkItems()->map(function (CheckItem $item) use ($request) {
+        $results = $checkItems->map(function (CheckItem $item) use ($request) {
             $value = $request->input("results.{$item->id}");
 
             return [
@@ -93,7 +101,7 @@ class InspectionController extends Controller
         });
 
         try {
-            DB::transaction(function () use ($request, $equipment, $results) {
+            $inspection = DB::transaction(function () use ($request, $equipment, $results) {
                 $inspection = $equipment->inspections()->create([
                     'user_id' => $request->user()->id,
                     'inspected_on' => today(),
@@ -102,6 +110,8 @@ class InspectionController extends Controller
                 ]);
 
                 $inspection->results()->createMany($results->all());
+
+                return $inspection; // ← トランザクション外で使うために返す
             });
         } catch (UniqueConstraintViolationException $e) {
             return redirect()
@@ -109,9 +119,36 @@ class InspectionController extends Controller
                 ->with('status', "{$equipment->name}の本日の点検は、既に記録されています");
         }
 
+        // AI判定はトランザクション外で実行（保存優先、AI待ち時間でDBをロックしない）
+        $inspection->update($this->judgeByAi($inspection, $checkItems, $results, $gemini));
+
         return redirect()
             ->route('inspections.today')
             ->with('status', "{$equipment->name}の点検結果を保存しました");
+    }
+
+    private function judgeByAi(Inspection $inspection, Collection $checkItems, Collection $results, GeminiService $gemini): array
+    {
+        // 全項目でOK・備考なし⇒AI呼ばずに「正常」（API節約）
+        if ($inspection->is_ok && blank($inspection->note)) {
+            return ['ai_severity' => '正常', 'ai_summary' => '全項目異常なし'];
+        }
+
+        // AIに渡す文章組み立て
+        $names = $checkItems->pluck('label', 'id');
+
+        $lines = $results->map(fn ($result) => sprintf(
+            '・%s：%s（%s）',
+            $names[$result['check_item_id']],
+            $result['value'] ?? '未入力',
+            $result['is_ok'] ? 'OK' : 'NG'
+        ))->implode("\n");
+
+        $text = "【点検項目】\n{$lines}\n\n【備考】\n" . ($inspection->note ?: 'なし');
+
+        $ai = $gemini->analyzeInspection($text);
+
+        return ['ai_severity' => $ai['severity'], 'ai_summary' => $ai['summary']];
     }
 
 
