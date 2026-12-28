@@ -38,7 +38,8 @@
         .sun { color: #c00; }
         .sat { color: #06c; }
         .ng { color: #c00; }
-        td.note-cell { text-align: left; font-size: 7px; }
+        td.note-cell { text-align: left; font-size: 7px; line-height: 1.4; word-break: break-all(); overflow-wrap: break-word; }
+        tr { page-break-inside: avoid; }
         .sign { margin-top: 12px; text-align: right; font-size: 10px; }
         .sign span { display: inline-block; width: 120px; border-bottom: 0.5px; solid #222; }
     </style>
@@ -105,7 +106,7 @@
                         @endif
                     </td>
                     <td>{{ Str::afterLast($inspection?->user->name ?? '', ' ') }}</td>
-                    <td class="note-cell">{{ $inspection?->note }}</td>
+                    <td class="note-cell">{!! nl2br(e($inspection?->note ?? '')) !!}</td>
                 </tr>
             @endforeach
         </tbody>

@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             EquipmentSeeder::class,
             InspectionSeeder::class,
+            MaintenanceRecordSeeder::class,
         ]);
     }
 }
