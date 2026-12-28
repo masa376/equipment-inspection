@@ -29,7 +29,7 @@ class MaintenanceRecordSeeder extends Seeder
             ],
             [
                 'equipment' => '一般撮影1', 'days_ago' => 14, 'kind' => 'failure', 'by' => 'staff', 'vendor' => 'サンプル医療サービス',
-                'description' => '始業点検でFPD認識されず、撮影不可。\n再起動で一時的に復旧。メーカーに連絡済み。',
+                'description' => '始業点検でFPD認識されず、撮影不可。再起動で一時的に復旧。メーカーに連絡済み。',
             ],
             [
                 'equipment' => '一般撮影1', 'days_ago' => 12, 'kind' => 'repair', 'by' => 'admin', 'vendor' => 'サンプル医療サービス',
@@ -41,7 +41,7 @@ class MaintenanceRecordSeeder extends Seeder
             ],
             [
                 'equipment' => 'CT1号機', 'days_ago' => 5, 'kind' => 'failure', 'by' => 'admin', 'vendor' => 'サンプル医療サービス',
-                'description' => '造影剤注入器で圧力エラー表示。\nシリンジを付け直したところ解消。経過観察とする。',
+                'description' => '造影剤注入器で圧力エラー表示。シリンジを付け直したところ解消。経過観察とする。',
             ],
             [
                 'equipment' => '超音波1', 'days_ago' => 3, 'kind' => 'repair', 'by' => 'staff', 'vendor' => 'サンプル医療サービス',
