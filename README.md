@@ -20,20 +20,7 @@ https://equipment-inspection-production.up.railway.app
 - 装置・点検記録・保守記録はすべて架空のデモデータである。
 - デモデータは予告なくリセットすることがある。
 - AI参考判定はGemini APIの無料枠を使っているため、混み合っているときは「未判定」になることがある。
- 
----
- 
-## スクリーンショット
- 
-| ダッシュボード | 点検の入力 |
-|---|---|
-| ![ダッシュボード](docs/images/dashboard.png) | ![点検の入力](docs/images/inspection-input.png) |
- 
-| AI参考判定 | 月の点検表（PDF） |
-|---|---|
-| ![AI参考判定](docs/images/ai-judgement.png) | ![月の点検表](docs/images/monthly-pdf.png) |
- 
----
+
  
 ## 主な機能
  
